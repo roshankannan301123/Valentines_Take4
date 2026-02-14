@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Flower App 💖</title>
+
+    <style>
+        body {
+            font-family: "Comic Sans MS", cursive;
+            background-color: #ffe6f2;
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+        }
+
+        /* Center first screen */
+        #mainContent {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            text-align: center;
+        }
+
+        h1 {
+            color: #ff4d88;
+            font-size: 48px;
+            margin-bottom: 40px;
+        }
+
+        /* Buttons side by side */
+        #buttonContainer {
+            display: flex;
+            gap: 60px;
+        }
+
+        button {
+            padding: 15px 35px;
+            font-size: 22px;
+            border-radius: 12px;
+            border: none;
+            cursor: pointer;
+        }
+
+        #yesBtn {
+            background-color: #ff4d88;
+            color: white;
+        }
+
+        #noBtn {
+            background-color: #999;
+            color: white;
+            position: relative;
+        }
+
+        /* Hidden collage initially */
+        #photoCollage {
+            display: none;
+            margin-top: 40px;
+            text-align: center;
+        }
+
+        .collage {
+            display: grid;
+            grid-template-columns: repeat(5, 150px);
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 40px;
+        }
+
+        .collage img {
+            width: 150px;
+            height: 150px;
+            object-fit: cover;
+            border-radius: 15px;
+            box-shadow: 0px 4px 8px rgba(0,0,0,0.2);
+        }
+    </style>
+</head>
+
+<body>
+
+    <div id="mainContent">
+        <h1 id="question">Will you be my Valentine? 💐💖</h1>
+
+        <div id="buttonContainer">
+            <button id="yesBtn" onclick="showPhotos()">Yes 💕</button>
+            <button id="noBtn" onmouseover="moveButton()">No 🙈</button>
+        </div>
+    </div>
+
+    <div id="photoCollage">
+        <h2>I LOVE YOU MUGDHA ❤️</h2>
+
+        <div class="collage">
+            <img src="photos/photo1.jpeg" alt="Photo 1">
+            <img src="photos/photo2.jpeg" alt="Photo 2">
+            <img src="photos/photo3.jpeg" alt="Photo 3">
+            <img src="photos/photo4.jpeg" alt="Photo 4">
+            <img src="photos/photo5.jpeg" alt="Photo 5">
+            <img src="photos/photo6.jpeg" alt="Photo 6">
+            <img src="photos/photo7.jpeg" alt="Photo 7">
+            <img src="photos/photo8.jpeg" alt="Photo 8">
+            <img src="photos/photo9.jpeg" alt="Photo 9">
+            <img src="photos/photo10.jpeg" alt="Photo 10">
+            <img src="photos/photo11.jpeg" alt="Photo 11">
+            <img src="photos/photo12.jpeg" alt="Photo 12">
+            <img src="photos/photo13.jpeg" alt="Photo 13">
+            <img src="photos/photo14.jpeg" alt="Photo 14">
+            <img src="photos/photo15.jpeg" alt="Photo 15">
+        </div>
+    </div>
+
+    <script>
+        function moveButton() {
+            let x = Math.random() * (window.innerWidth - 150);
+            let y = Math.random() * (window.innerHeight - 150);
+
+            const noBtn = document.getElementById("noBtn");
+            noBtn.style.position = "absolute";
+            noBtn.style.left = x + "px";
+            noBtn.style.top = y + "px";
+        }
+
+        function showPhotos() {
+            document.getElementById("mainContent").style.display = "none";
+            document.getElementById("photoCollage").style.display = "block";
+        }
+    </script>
+
+</body>
+</html>
